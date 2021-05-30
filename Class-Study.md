@@ -29,11 +29,12 @@ print(b.mul())
 ```
 
 ###  2. 생성자(Constructor) 소개
-> FourCal 클래스의 인스턴스 a에 setdata 메서드를 수행하지 않고 add 메서드를 수행하면 "AttributeError 발생"  
+FourCal 클래스의 인스턴스 a에 setdata 메서드를 수행하지 않고 add 메서드를 수행하면 "AttributeError 발생"  
 setdata 메서드를 수행해야 객체 a의 객체변수 first와 second가 생성되기 때문  
 **객체에 초기값을 설정해야할 필요가 있을 때는 setdata와 같은 메서드를 호출하여 초기값을 설정하기보다 생성자를 구현하는 것이 안전한 방법  
 "생성자(Constructor)란 객체가 생성될 때 자동으로 호출되는 메서드"  
 __init__를 사용하면 이 메서드는 생성자가 된다.**
+> AttributeError 발생
 ```python
 class FourCal:
     def setdata(self, first, second):
@@ -47,3 +48,16 @@ a = FourCal()
 print(a.add())
 ```
 
+> Constructor 구현
+```python
+class FourCal:
+    def __init__(self, first, second):
+        self.first = first
+        self.second = second
+    def add(self):
+        result = self.first + self.second
+        return result
+a = FourCal(4, 2)
+print(a.add())
+```
+###  3. 클래스의 상속
