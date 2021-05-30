@@ -80,3 +80,17 @@ a = MoreFourCal(4, 2)
 print(a.add())
 print(a.pow())
 ```
+### 4. 메서드 오버라이딩
+부모 클래스에 있는 메서드를 동일한 이름으로 다시 만드는 것을 메서드 오버라이딩(Overriding, 덮어쓰기)이라고 한다.  
+부모 클래스의 메서드 대신 오버라이딩한 메서드가 호출된다.   
+```python
+class SafeFourCal(FourCal):
+    def div(self):
+        if self.second == 0:
+            return 0
+        else:
+            return self.first / self.second
+
+a = SafeFourCal(4, 0)
+print(a.div())
+```
