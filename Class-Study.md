@@ -94,3 +94,19 @@ class SafeFourCal(FourCal):
 a = SafeFourCal(4, 0)
 print(a.div())
 ```
+### 5. 클래스 변수
+객체 변수는 다른 객체들에 영향 받지 않고 독립적으로 그 값을 유지한다.  
+클래스 변수는 클래스로 만든 모든 객체에 공유된다.
+> 클래스이름.클래스변수
+```python
+class Family:
+    lastname = "김"
+a = Family()
+b = Family()
+print(a.lastname)
+print(b.lastname)
+Family.lastname = "박"
+print(a.lastname)
+print(b.lastname)
+```
+ 
